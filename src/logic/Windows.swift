@@ -197,6 +197,9 @@ class Windows {
                 !(Preferences.spacesToShow[App.shortcutIndex] == .nonVisible && Spaces.visibleSpaces.contains { visibleSpace in window.spaceIds.contains { $0 == visibleSpace } }) &&
                 !(Preferences.screensToShow[App.shortcutIndex] == .showingAltTab && !window.isOnScreen(NSScreen.preferred)) &&
                 (Preferences.showTabsAsWindows || !window.isTabbed))
+        if let spaceFilter = App.cliSpaceFilterOverride {
+            window.shouldShowTheUser = window.shouldShowTheUser && !window.isWindowlessApp && (window.isOnAllSpaces || window.spaceIndexes.contains(spaceFilter))
+        }
     }
 
     /// Selects the most appropriate main window from a given list of windows.

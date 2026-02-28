@@ -88,6 +88,12 @@ class CliServer {
             App.showUi(shortcutIndex)
             return noOutput
         }
+        if rawValue.hasPrefix("--show-space="),
+           let spaceIndex = Int(rawValue.dropFirst("--show-space=".count)) {
+            App.cliSpaceFilterOverride = spaceIndex
+            App.showUi(App.shortcutIndex)
+            return noOutput
+        }
         return error
     }
 
@@ -127,7 +133,7 @@ class CliClient {
     static func detectCommand() -> String? {
         let args = CommandLine.arguments
         if args.count == 2 && !args[1].starts(with: "--logs=") {
-            if args[1] == "--list" || args[1] == "--detailed-list" || args[1].hasPrefix("--focus=") || args[1].hasPrefix("--focusUsingLastFocusOrder=") || args[1].hasPrefix("--show=") {
+            if args[1] == "--list" || args[1] == "--detailed-list" || args[1].hasPrefix("--focus=") || args[1].hasPrefix("--focusUsingLastFocusOrder=") || args[1].hasPrefix("--show=") || args[1].hasPrefix("--show-space=") {
                 return args[1]
             }
         }

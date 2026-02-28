@@ -22,6 +22,7 @@ class App: AppCenterApplication {
     static var appIsBeingUsed = false
     static var shortcutIndex = 0
     static var forceDoNothingOnRelease = false
+    static var cliSpaceFilterOverride: Int?
     private static var isFirstSummon = true
     private static var isVeryFirstSummon = true
     // periphery:ignore
@@ -59,6 +60,7 @@ class App: AppCenterApplication {
         appIsBeingUsed = false
         isFirstSummon = true
         forceDoNothingOnRelease = false
+        cliSpaceFilterOverride = nil
         TilesView.endSearchSession()
         CursorEvents.toggle(false)
         TrackpadEvents.reset()
